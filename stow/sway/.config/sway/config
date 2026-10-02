@@ -22,9 +22,9 @@ bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -b 'Yes' 'swaymsg e
 
 # 4. Custom Scripts & Shortcuts
 #bindsym $mod+Shift+a exec $term -e /home/bhava/.dotfiles/.scripts/theme-changer.sh
-bindsym $mod+Shift+w exec wpg -m & pkill -9 mako & cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg & magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg
-bindsym $mod+Shift+z exec wall-picker.sh
-bindsym $mod+Shift+s exec conky -c ~/.conkyrc
+bindsym $mod+Shift+w exec wpg -m & pkill -9 mako & cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg & magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg & exec home/bhava/.dotfiles/.scripts/make_palette.sh
+bindsym $mod+Shift+z exec wall-picker.sh & exec home/bhava/.dotfiles/.scripts/make_palette.sh
+bindsym $mod+Shift+s exec conky -c ~/.conkyrc & exec home/bhava/.dotfiles/.scripts/make_palette.sh
 bindsym $mod+Shift+x exec $term -e /home/bhava/.dotfiles/.scripts/kamvas.sh
 bindsym $mod+Shift+b exec $term -e /home/bhava/.dotfiles/.scripts/backup.sh
 bindsym Control+Mod1+L exec swaylock -f
@@ -126,7 +126,7 @@ mode "resize" {
     bindsym Left resize shrink width 10px
     bindsym Down resize grow height 10px
     bindsym Up resize shrink height 10px
-    bindsym Right resize grow width 10px
+    bindsym Right resize grow widAth 10px
 
     # return to default mode
     bindsym Return mode "default"
@@ -153,7 +153,6 @@ assign [app_id="geany"] $ws3
 
 for_window [app_id="geany"] opacity 0.95
 for_window [app_id="thunar"] opacity 0.85
-for_window [class="Conky"] opacity 0.85
 for_window [app_id="mpv"] floating enable
 for_window [class="Steam"] floating enable
 for_window [app_id="Conky"] floating disable, border normal
@@ -163,22 +162,37 @@ output DP-4 mode 2560x1440@240Hz position 0,0
 output DP-1 mode 2560x1440@75Hz position 0,-1440
 smart_gaps off
 gaps inner 5
-default_border pixel 3
+default_border pixel 2
 
 # 11. Hardware Inputs
 input * {
     xkb_numlock enabled
 }
 
-# <class>				<border>		 	<background> 		<text> 				<indicator> 			<child_border>
-client.focused          $color1      		$color0       		$color1         	#0000ff		        	$color14
-client.focused_inactive $color1 			$color15			$color11			$color13			    $color9
-client.unfocused        $color1				$color15			$color11			$color13        		$color9
-client.urgent           $color1   			$color8				$color1		        $color13         		$color8
+# Base Surfaces (Always dark/consistent because color0/color8 are stable)
+set $md_background       $color0
+set $md_surface          $color8
 
-# 12. Desktop Core Components (Bar & Notifications)
+# Text & Content
+set $md_text_primary     $foreground
+set $md_text_muted       $color7
+
+# Material Tonal Accents (The trick to consistency)
+# Instead of using a random mid-tone ($color1), we use the high-visibility
+# "bright" slots ($color13, $color14, $color15) which pywal keeps vibrant.
+set $md_primary_accent   $color14
+set $md_secondary_accent $color15
+set $md_error            $color1
+
+# 3. Apply the Material Roles to your Window Borders
+# Layout: class | border | background | text | indicator | child_border
+client.focused          $md_primary_accent   $md_primary_accent   $md_background       $md_secondary_accent $md_primary_accent
+client.focused_inactive $md_surface          $md_surface          $md_text_primary     $md_surface          $md_surface
+client.unfocused        $md_background       $md_background       $md_text_muted       $md_background       $md_background
+client.urgent           $md_error            $md_error            $md_background       $md_error            $md_error
+
 bar {
-  swaybar_command waybar
+     swaybar_command waybar
 }
 
 # 13. Idle Management & Display Sleep
@@ -187,14 +201,13 @@ exec_always swayidle -w \
     resume 'swaymsg "output * dpms on"'
 
 # 14. Daemons & Background Initialization Services
+exec wpg -m
 exec_always gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Amber'
 exec_always cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg & magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg
-exec wpg -m
 exec_always notify-send "Primary text colour:  $color1"
 exec bash ~/.dotfiles/.scripts/httpserver.sh
 exec mullvad-vpn
 exec gammastep-indicator -m wayland -l 48.42:-123.36
-# exec systemctl --user --now start wireplumber
 exec ~/.dotfiles/.scripts/keepassxc.sh
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 

@@ -1,71 +1,76 @@
 @import url("/home/bhava/.cache/wal/colors-waybar.css");
 
+/* -----------------------------------------------------------------
+ * MATERIAL DESIGN TRANSLATION LAYER
+ * Maps unpredictable pywal tags to stable semantic roles
+ * ----------------------------------------------------------------- */
+@define-color md-background       @color0;  /* Pure dark base */
+@define-color md-surface          @color8;  /* Slightly lighter surface container */
+@define-color md-text-primary     @color1; 
+@define-color md-text-muted       @color7;  /* Secondary/subtle text */
+
+@define-color md-primary-accent   @color14; /* Always vivid primary highlight */
+@define-color md-secondary-accent @color15; /* Complementary accent (perfect for borders) */
+@define-color md-hover            @color2;  /* Smooth interactive state color */
+@define-color md-error            @color1;  /* Urgent warnings */
+
+/* -----------------------------------------------------------------
+ * MAIN WAYBAR STYLING
+ * ----------------------------------------------------------------- */
+
 * {
     font-family: "NotoSansM Nerd Font Mono Regular";
     font-size: 16px;
 }
 
 window#waybar {
-    background-color: alpha(@color0, 0.8);
-    color: @color1;
+    font-weight: bold;
+    background-color: @md-background;
 }
 
 /* Base style for the window title */
 #window {
-    color: @color8;
-    background-color: @color0;
     padding: 2px 12px;
     margin: 4px 5px;
     border-radius: 8px;
-    border: 1px solid @color5;
+    color: @md-primary-accent;
+    border: 1px solid @md-secondary-accent;
+    background-color: @md-background;
 }
 
 /* Style when no windows are open */
 #window.empty {
-    background-color: transparent;
-    color: transparent;
-    padding: 0;
-    margin: 0;
-    border: none;
-}
-
-button {
-    box-shadow: inset 0 -3px transparent;
-    border: none;
-    border-radius: 0;
+	color: @md-text-muted;
 }
 
 #workspaces button {
-	color: @color1;
-    background-color: @color0;
-    padding: 2px 10px;
-    margin: 4px 5px;
-    border-radius: 50%;
-    border: 2px solid @color5;    
+	padding: 0 6px;
+	color: @md-text-primary;
+	margin: 0 6px;
+	background-color: @md-background;
 }
 
 #workspaces button:hover {
-    background-color: @color2;
-    color: @color0;
-    font-weight: bold;
+    color: @md-hover;
 }
 
 #workspaces button.focused,
+#workspaces button.empty.active,
 #workspaces button.active {
-    background-color: @color1;
-    color: @color0;
-    font-weight: bold;
+    border-bottom: 2px solid @md-primary-accent;
+}
+
+#workspaces button.empty {
+	color: @md-surface;
+	background-color: @md-background;
 }
 
 #workspaces button.urgent {
-    background-color: #775500;
-    color: @color0;
-    
+    background-color: @md-error;
 }
 
 #mode {
-    background-color: @color0;
-    color: @color8;
+    color: @md-primary-accent;
     font-weight: bold;
     padding: 2px 10px;
 }
@@ -74,52 +79,18 @@ button {
 #clock,
 #pulseaudio,
 #tray,
+#custom-weather,
 #custom-vpn {
-    color: @color1;
-    background-color: @color0;
+    color: @md-primary-accent;
+    background-color: @md-background;
     padding: 2px 12px;
     margin: 4px 5px;
     border-radius: 8px;
-    border: 1px solid @color5;
+    border: 1px solid @md-secondary-accent;
+    font-weight: normal;
 }
 
-/* Exact Internal Text Positioning Rules */
-#clock label,
-#pulseaudio label {
-    color: @color1;
-    font-weight: bold;
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    background-color: @color12;
-    border-radius: 4px;
-}
-
-/* Tooltip container styling */
-tooltip {
-  background: rgba(46, 52, 64, 0.95);
-  border: 2px solid @color5;
-  border-radius: 10px;
-}
-
-/* Tooltip text styling */
-tooltip label {
-  color: @color1;
-  font-family: "JetBrainsMono Nerd Font";
-  font-size: 14px;
-}
-
-/* Style for when the VPN is active (Green text, subtle dark background) */
-#custom-vpn.vpn-on {
-    color: @color0;
-    background-color: @color8;
-}
-
-/* Style for when the VPN is disconnected (White text, Bright Red background) */
+/* Style for when the VPN is disconnected (Bright Red background) */
 #custom-vpn.vpn-off {
     color: #000000;
     background-color: #ff0000;

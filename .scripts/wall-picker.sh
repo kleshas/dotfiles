@@ -7,22 +7,14 @@ if [ ! -d "$WALL_DIR" ]; then
     exit 1
 fi
 
-# Fuzzel format: DisplayName\0icon\x1f/absolute/path/to/image.jpg
-CHOICE=$(find "$WALL_DIR" -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" \) | while read -r img; do
-    basename="${img##*/}"
-    echo -en "$basename\0icon\x1f$img\n"
-done | fuzzel --dmenu --prompt="Select Wallpaper: " --width=80 --lines=6)
+# -o: output selected files on exit
+# -t: start in thumbnail mode with large previews
+# -b: hide status bar
+SELECTED_WALL=$(nsxiv -otb "$WALL_DIR" | head -n 1)
 
-
-if [ -n "$CHOICE" ]; then
-    SELECTED_WALL="$WALL_DIR/$CHOICE"
-    
-    if [ -f "$SELECTED_WALL" ]; then
-        OLD_PID=$(pidof swaybg)
-        swaybg -i "$SELECTED_WALL" -m fill &
-        sleep 0.3
-        if [ -n "$OLD_PID" ]; then
-            kill $OLD_PID
-        fi
-    fi
+if [ -n "$SELECTED_WALL" ] && [ -f "$SELECTED_WALL" ]; then
+    wpg -n -s "$SELECTED_WALL"
+    swaybg -i "$SELECTED_WALL" -m fill &
+    sleep 0.3
+    pkill -x swaybg -oldest
 fi

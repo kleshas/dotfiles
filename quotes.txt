@@ -1,14 +1,24 @@
-PANOPTICON - A circular prison with cells arranged around a central well
-COWRIES - A marine mollusc which has a glossy, brightly patterned domed shell with a long narrow opening
-COGNOMEN - A third personal name given to an ancient Roman citizen, typically from father to son, for example Marcus Tullius Cicero; a name or nickname
-PROBITY - The quality of having strong moral principles; honesty and decency
-SENTENTIOUS - Given to moralizing in a pompous or affected manner
-PERSPICACIOUS - Having a ready insight into and understanding of things
-HALCYON - Calm, peaceful, prosperous, idyllic
-LEGERITY - Physical or mental quickness
+ANODYNE - not likely to cause offense or disagreement and somewhat dull; (figurative) a painkilling drug or medicine
 APOTHENIA - The human tendency to perceive meaningful patterns, connections or meanings in random or unrelated data
-LEGERDEMAIN - Skilful use of one's hands when performing conjuring tricks; deception, trickery
-LUGUBRIOUS - Looking or sounding sad
-EPITHET - 1. An adjective or phrase expressing a quality or attribute regarded as characteristic of the person mentioned: Catherine the Great.  2. A word used as a term of abuse
+ASSIZE - a court which formally sat at intervals in each county of England and Wales to administer the civil and criminal law
+BARM - the froth on fermenting malt liquor; yeast or leaven (archaic)
+BUCOLIC - relating to the pleasant aspects of the countryside and country life
 CLOWDER - A group of cats
+COGNOMEN - A third personal name given to an ancient Roman citizen, typically from father to son, for example Marcus Tullius Cicero; a name or nickname
+COWRIES - A marine mollusc which has a glossy, brightly patterned domed shell with a long narrow opening
+DESCANT - (literary) a discourse on a theme; (music) an independent treble moldy sung or played above a base melody
+EPITHET - 1. An adjective or phrase expressing a quality or attribute regarded as characteristic of the person mentioned: Catherine the Great.  2. A word used as a term of abuse
+HALCYON - Calm, peaceful, prosperous, idyllic
+HARUSPEXY - (in Ancient Rome) interpreting the entrails of sacrificial animals
+LEGERDEMAIN - Skilful use of one's hands when performing conjuring tricks; deception, trickery
+LEGERITY - Physical or mental quickness
+LUGUBRIOUS - Looking or sounding sad
+PANOPTICON - A circular prison with cells arranged around a central well
+PERSIFLAGE - light and slightly contemptuous mockery or banter; an air of persiflage
+PERSPICACIOUS - Having a ready insight into and understanding of things
+PHILIPPIC - a bitter attack or denunciation, especially a verbal one
+PROBITY - The quality of having strong moral principles; honesty and decency
+PUSILLANIMOUS - showing a lack of courage or determination; timid
+SARDONIC - grimly mocking or cynical
+SENTENTIOUS - Given to moralizing in a pompous or affected manner
 STRIDULOUS - (of a sound) loud and harsh; grating

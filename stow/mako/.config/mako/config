@@ -20,22 +20,22 @@ padding=15
 font=Liberation Mono 11
 
 # Fixed: Made sure wpgtk variables output clean hex strings
-background-color=#0d1937
-text-color=#4787B7
-border-color=#4787B7
+background-color=#0e2137
+text-color=#618DD5
+border-color=#618DD5
 
 # Fixed: Removed the space between 'source' and the color hex
-progress-color=source #4787B7
+progress-color=source #618DD5
 
 # --- Functional Timeout Values ---
 default-timeout=6000
 ignore-timeout=0
 
 [urgency=low]
-border-color=#4787B7
+border-color=#618DD5
 default-timeout=4000
 
 [urgency=high]
-border-color=#4781B2
-text-color=#0d1937
+border-color=#6C8ED3
+text-color=#0e2137
 default-timeout=0

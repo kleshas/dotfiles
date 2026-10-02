@@ -8,7 +8,8 @@
     // Choose the order of the modules
     "modules-left": [
         "sway/workspaces",
-        "sway/mode"
+        "sway/mode",
+        "custom/weather"
     ],
     "modules-center": [
         "sway/window"
@@ -19,9 +20,17 @@
         "clock",
         "tray"
     ],
+    
+"custom/weather": {
+    "exec": "wttrbar --location VictoriaBC",
+    "restart-interval": 300,
+    "return-type": "json",
+    "tooltip": true,
+    "format": "{}°C"
+},
 
     "sway/mode": {
-        "format": "<span style=\"italic\">{}</span>"
+        "format": "<span style=\"italic\">{}</span>",
     },
 
     "sway/window": {
@@ -42,14 +51,27 @@
 
 	"sway/workspaces": {
 		 "format": "{name}",
-		 "on-click": "activate"
+		 "on-click": "activate",
+		 "persistent-workspaces": {
+        "1": ["DP-4"],
+        "2": ["DP-1"],
+        "3": ["DP-4"],
+        "4": ["DP-4"],
+        "5": ["DP-4"],
+        "6": ["DP-4"],
+        "7": ["DP-4"],
+        "8": ["DP-4"],
+        "9": ["DP-4"],
+        "0": ["DP-4"]
+        
+		}
 	},
 
 	"clock": {
 		"timezone" : "America/Vancouver",
+		"tooltip": true,
 		"tooltip-format" : "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
 		"format" : "{:%a %Y %b %d %H:%M}",
-		"format-alt": "{:%Y %b %d %H:%M}"
 	},
 
 	"custom/vpn": {
@@ -64,8 +86,7 @@
 
     "pulseaudio": {
         "format": "{volume}% {icon}",
-                "format-icons": ["", "", ""]
-        },
+        "format-icons": ["", "", ""],
         "on-click": "pavucontrol"
     }
 }
