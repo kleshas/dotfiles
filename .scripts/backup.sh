@@ -24,12 +24,12 @@ if [ "$RESP1" = "y" ]; then
 	rsync -avP --delete --mkpath /mnt/SN850/STANDALONES/ /mnt/4TB/backup/STANDALONES --log-file=$HOME/Downloads/STANDALONES.log
 	fi
 
-read -p "Do you want to rsync everything (12TB, 10TB, homebackup) to the backup system? " RESP2
+read -p "Do you want to rsync STANDALONES to the backup system? " RESP2
 if [ "$RESP2" = "y" ]; then
-	rsync -avP --delete --mkpath /mnt/4TB/backup/ bhava@192.168.1.87:/mnt/backup/backup --log-file=$HOME/Downloads/4TB.log
-	rsync -avP --delete --mkpath /mnt/10TB/ bhava@192.168.1.87:/mnt/backup/10TB --log-file=$HOME/Downloads/10TB.log
-	rsync -avP --delete --mkpath /mnt/12TB/ bhava@192.168.1.87:/mnt/backup/12TB --log-file=$HOME/Downloads/12TB.log
+	rsync -avP --delete --mkpath /mnt/4TB/backup/ bhava@192.168.1.87:/mnt/one --log-file=$HOME/Downloads/4TB.log
+	#rsync -avP --delete --mkpath /mnt/10TB/ bhava@192.168.1.87:/mnt/backup/10TB --log-file=$HOME/Downloads/10TB.log
+	#rsync -avP --delete --mkpath /mnt/12TB/ bhava@192.168.1.87:/mnt/backup/12TB --log-file=$HOME/Downloads/12TB.log
 	fi
-	
-	
+
+
 read -p "press any key to exit"

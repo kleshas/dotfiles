@@ -6,7 +6,7 @@
  * ----------------------------------------------------------------- */
 @define-color md-background       @color0;  /* Pure dark base */
 @define-color md-surface          @color8;  /* Slightly lighter surface container */
-@define-color md-text-primary     @color1; 
+@define-color md-text-primary     @color6;
 @define-color md-text-muted       @color7;  /* Secondary/subtle text */
 
 @define-color md-primary-accent   @color14; /* Always vivid primary highlight */

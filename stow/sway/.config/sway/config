@@ -158,8 +158,8 @@ for_window [class="Steam"] floating enable
 for_window [app_id="Conky"] floating disable, border normal
 
 # 10. Monitors, Gaps, and Window Borders
+output DP-5 mode 2560x1440@75Hz position 0,-1440
 output DP-4 mode 2560x1440@240Hz position 0,0
-output DP-1 mode 2560x1440@75Hz position 0,-1440
 smart_gaps off
 gaps inner 5
 default_border pixel 2
@@ -197,15 +197,16 @@ bar {
 
 # 13. Idle Management & Display Sleep
 exec_always swayidle -w \
-    timeout 10 'if pgrep -x swaylock; then swaymsg "output * dpms off"; fi' \
+    timeout 10 'pgrep -x swaylock && swaymsg "output * dpms off"' \
     resume 'swaymsg "output * dpms on"'
+
 
 # 14. Daemons & Background Initialization Services
 exec wpg -m
 exec_always gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Amber'
 exec_always cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg & magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg
 exec_always notify-send "Primary text colour:  $color1"
-exec bash ~/.dotfiles/.scripts/httpserver.sh
+# exec bash ~/.dotfiles/.scripts/httpserver.sh
 exec mullvad-vpn
 exec gammastep-indicator -m wayland -l 48.42:-123.36
 exec ~/.dotfiles/.scripts/keepassxc.sh
