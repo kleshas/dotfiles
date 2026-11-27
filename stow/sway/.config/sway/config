@@ -24,7 +24,7 @@ bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -b 'Yes' 'swaymsg e
 #bindsym $mod+Shift+a exec $term -e /home/bhava/.dotfiles/.scripts/theme-changer.sh
 bindsym $mod+Shift+w exec wpg -m & pkill -9 mako & cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg & magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg & exec home/bhava/.dotfiles/.scripts/make_palette.sh
 bindsym $mod+Shift+z exec wall-picker.sh & exec home/bhava/.dotfiles/.scripts/make_palette.sh
-bindsym $mod+Shift+s exec conky -c ~/.conkyrc & exec home/bhava/.dotfiles/.scripts/make_palette.sh
+bindsym $mod+Shift+s exec --no-startup-id sh -c 'killall -q conky; conky -c ~/.conkyrc & conky -c ~/.dotfiles/combined.conkyrc & { ~/.dotfiles/.scripts/make_palette.sh && { conky -c ~/stocks.conf & conky -c ~/.dotfiles/conky_rss.conf & }; }'
 bindsym $mod+Shift+x exec $term -e /home/bhava/.dotfiles/.scripts/kamvas.sh
 bindsym $mod+Shift+b exec $term -e /home/bhava/.dotfiles/.scripts/backup.sh
 bindsym Control+Mod1+L exec swaylock -f
@@ -87,16 +87,16 @@ bindsym $mod+Shift+9 move container to workspace $ws9
 bindsym $mod+Shift+0 move container to workspace $ws10
 
 # Multi-Monitor Pinning
-workspace $ws1 output DP-4
-workspace $ws2 output DP-1
-workspace $ws3 output DP-4
-workspace $ws4 output DP-4
-workspace $ws5 output DP-4
-workspace $ws6 output DP-4
-workspace $ws7 output DP-4
-workspace $ws8 output DP-4
-workspace $ws9 output DP-4
-workspace $ws10 output DP-4
+workspace $ws1 output DP-2
+workspace $ws2 output DP-3
+workspace $ws3 output DP-2
+workspace $ws4 output DP-2
+workspace $ws5 output DP-2
+workspace $ws6 output HDMI-A-1
+workspace $ws7 output DP-2
+workspace $ws8 output DP-2
+workspace $ws9 output DP-2
+workspace $ws10 output DP-2
 
 # 7. Layout Modes & Scratchpad
 bindsym $mod+b splith
@@ -141,7 +141,7 @@ bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_SINK@ 1%+
 bindsym XF86AudioPlay exec playerctl play-pause
 
 # 9. Application Rules (Workspace Routing & Transparency)
-assign [class="Conky"] $ws2
+assign [class="Conky"] $ws6
 assign [app_id="mullvad-vpn"] $ws3
 assign [class="steam"] $ws5
 assign [class="krita"] $ws8
@@ -158,8 +158,14 @@ for_window [class="Steam"] floating enable
 for_window [app_id="Conky"] floating disable, border normal
 
 # 10. Monitors, Gaps, and Window Borders
-output DP-5 mode 2560x1440@75Hz position 0,-1440
-output DP-4 mode 2560x1440@240Hz position 0,0
+output DP-3 mode 2560x1440@75Hz position 0,-0
+output DP-2 mode 2560x1440@240Hz position 0,1440
+output HDMI-A-1 mode 2560x1440@144Hz position 2560,1440
+
+### Keybinding to toggle HDR on the fly
+# Press Mod + H to turn HDR on or off
+bindsym Control+Mod1+H swaymsg "output DP-4 hdr toggle"
+
 smart_gaps off
 gaps inner 5
 default_border pixel 2
@@ -203,9 +209,9 @@ exec_always swayidle -w \
 
 # 14. Daemons & Background Initialization Services
 exec wpg -m
-exec_always gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Amber'
+exec gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Amber'
 exec_always cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg & magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg
-exec_always notify-send "Primary text colour:  $color1"
+exec_always notify-send "Primary text colour:  $foreground"
 # exec bash ~/.dotfiles/.scripts/httpserver.sh
 exec mullvad-vpn
 exec gammastep-indicator -m wayland -l 48.42:-123.36

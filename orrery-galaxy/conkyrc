@@ -1,0 +1,37 @@
+-- orrery.conkyrc — live solar-system orrery
+-- run with:  conky -c ~/.dotfiles/orrery/orrery.conkyrc
+
+conky.config = {
+    -- window
+    own_window             = true,
+    own_window_type        = 'normal',   -- try 'desktop' on XFCE / LXDE
+    own_window_class       = 'Conky',
+    own_window_hints       = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+    own_window_transparent = false,
+    own_window_argb_visual = false,
+    own_window_colour      = '#0a0d17',
+
+    -- placement & size (DISC_SIZE 500 in orrery.lua -> 520 x 720)
+    alignment      = 'middle_middle',
+    gap_x          = 0,
+    gap_y          = 0,
+    minimum_width  = 680,
+    maximum_width  = 680,
+    minimum_height = 720,
+
+    -- rendering
+    double_buffer   = true,
+    background      = true,
+    draw_shades     = false,
+    draw_outline    = false,
+    draw_borders    = false,
+    update_interval = 60,     -- planets move slowly; use 0.1 with WARP_DAYS for animation
+
+    -- lua
+    lua_load           = '~/.dotfiles/orrery-galaxy/orrery.lua',
+    lua_draw_hook_post = 'orrery_main',
+}
+
+
+conky.text = [[
+]]

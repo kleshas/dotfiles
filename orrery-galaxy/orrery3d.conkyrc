@@ -1,0 +1,38 @@
+-- orrery3d.conkyrc — live 3D solar-system orrery
+-- run with:  conky -c ~/.config/conky/orrery/orrery3d.conkyrc
+
+conky.config = {
+    -- window
+    own_window             = true,
+    own_window_type        = 'normal',   -- try 'desktop' on XFCE / LXDE
+    own_window_class       = 'Conky',
+    own_window_hints       = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+    own_window_transparent = false,
+    own_window_argb_visual = false,
+    own_window_argb_value  = 255,
+    own_window_color       = '#000000FF', -- Solid black (FF = 100% opaque)
+
+    -- placement & size (SCENE_H 380 in orrery3d.lua -> 560 x 580)
+    alignment      = 'bottom_right',
+    gap_x          = 0,
+    gap_y          = 0,
+    minimum_width  = 680,
+    maximum_width  = 680,
+    minimum_height = 580,
+
+    -- rendering
+    double_buffer   = true,
+    background      = false,
+    draw_shades     = false,
+    draw_outline    = false,
+    draw_borders    = false,
+    update_interval = 1,      -- camera turns ROTATE_DEG per update: 0.25° → one lap / 24 min
+                              -- smoother: update_interval 0.1 with ROTATE_DEG 0.05
+
+    -- lua
+    lua_load            = '/home/bhava/Downloads/orrery-galaxy/orrery3d.lua',
+    lua_draw_hook_pre   = 'orrery3d_main',
+}
+
+conky.text = [[
+]]

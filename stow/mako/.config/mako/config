@@ -4,7 +4,7 @@
 
 # --- Core Dimensions and Positioning ---
 max-visible=5
-output=DP-1
+output=DP-5
 anchor=top-right
 margin=20
 
@@ -20,22 +20,22 @@ padding=15
 font=Liberation Mono 11
 
 # Fixed: Made sure wpgtk variables output clean hex strings
-background-color=#1b1115
-text-color=#95654B
-border-color=#95654B
+background-color=#21100e
+text-color=#6ebdff
+border-color=#CD925F
 
 # Fixed: Removed the space between 'source' and the color hex
-progress-color=source #95654B
+progress-color=source #BA8555
 
 # --- Functional Timeout Values ---
 default-timeout=6000
 ignore-timeout=0
 
 [urgency=low]
-border-color=#95654B
+border-color=#6ebdff
 default-timeout=4000
 
 [urgency=high]
-border-color=#C77B53
-text-color=#1b1115
+border-color=#ff0000
+text-color=#fffdfb
 default-timeout=0
