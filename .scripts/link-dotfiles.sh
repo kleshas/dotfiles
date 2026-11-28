@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DRY_RUN=0
-REPO_DIR="$HOME/dotfiles"
+REPO_DIR="$HOME/.dotfiles"
 
 usage() {
   printf 'Usage: %s [--dry-run|-n] [repo_dir]\n' "$(basename "$0")" >&2
