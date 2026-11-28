@@ -8,14 +8,14 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-WRAP_WIDTH = 96
-DESC_MAX_CHARS = 320
+WRAP_WIDTH = 78
+DESC_MAX_CHARS = 245
 
 FEEDS = [
     ("BBC NEWS", "https://" + "feeds." + "bbci.co.uk" + "/news/rss.xml", 3),
     ("CBC BC NEWS", "https://" + "www." + "cbc.ca" + "/cmlink/rss-canada-britishcolumbia", 3),
     ("ARS TECHNICA", "https://" + "feeds." + "arstechnica.com" + "/arstechnica/index", 3),
-    ("THE VERGE", "https://" + "www." + "theverge.com" + "/rss/index.xml", 4),
+    ("SCIENCEDAILY", "https://" + "www." + "sciencedaily.com" + "/rss/all.xml", 3),
 ]
 
 def clean_text(raw):
@@ -66,12 +66,12 @@ def fetch_feed(feed_info):
                 wrapped_title = wrapped_title.replace(token, f"${{color1}}{tag}${{color3}}")
             else:
                 wrapped_title = "\n  ".join(textwrap.wrap(title, WRAP_WIDTH))
-            lines.append(f"${{color3}}• {wrapped_title}${{color}}")
+            lines.append(f"${{color3}}• {wrapped_title}${{color1}}")
 
             if desc and not desc.startswith("Article URL:"):
                 short_desc = desc[:DESC_MAX_CHARS] + ("..." if len(desc) > DESC_MAX_CHARS else "")
                 wrapped_desc = "\n  ".join(textwrap.wrap(short_desc, WRAP_WIDTH))
-                lines.append(f"${{color7}}  {wrapped_desc}${{color}}")
+                lines.append(f"${{color7}}  {wrapped_desc}${{color1}}")
 
             lines.append("")
             count += 1

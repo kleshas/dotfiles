@@ -1,0 +1,29 @@
+{
+    "checksum": "e1607e1ad1d6c3991ff171b0f7647428",
+    "wallpaper": "/home/bhava/.config/wpg/wallpapers/2560x1440blue_nebula.png",
+    "alpha": "100",
+
+    "special": {
+        "background": "#121f2a",
+        "foreground": "#fbffff",
+        "cursor": "#fbffff"
+    },
+    "colors": {
+        "color0": "#121f2a",
+        "color1": "#114471",
+        "color2": "#266585",
+        "color3": "#115388",
+        "color4": "#1772AC",
+        "color5": "#156498",
+        "color6": "#1D96CE",
+        "color7": "#c3c7c9",
+        "color8": "#20384d",
+        "color9": "#0d589b",
+        "color10": "#2686b8",
+        "color11": "#0c6dba",
+        "color12": "#1197ec",
+        "color13": "#0f84d0",
+        "color14": "#16c8ff",
+        "color15": "#fbffff"
+    }
+}

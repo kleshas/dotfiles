@@ -1,0 +1,29 @@
+{
+    "checksum": "3f20d11ff5cc6ce00f0bfdd780a969b3",
+    "wallpaper": "/home/bhava/.config/wpg/wallpapers/wallhaven-g75r7d_2560x1440.png",
+    "alpha": "100",
+
+    "special": {
+        "background": "#407837",
+        "foreground": "#f7fff5",
+        "cursor": "#f7fff5"
+    },
+    "colors": {
+        "color0": "#407837",
+        "color1": "#90D1F7",
+        "color2": "#61CDFC",
+        "color3": "#31b0fa",
+        "color4": "#53ABEC",
+        "color5": "#9AA4DB",
+        "color6": "#31B0FA",
+        "color7": "#cfddcd",
+        "color8": "#529a46",
+        "color9": "#a1ffff",
+        "color10": "#67ffff",
+        "color11": "#b0ffff",
+        "color12": "#57e1ff",
+        "color13": "#b0c4ff",
+        "color14": "#2ce9ff",
+        "color15": "#f7fff5"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "checksum": "fc8fac0339809ed6a84d9e08afcb5f29",
+    "wallpaper": "/mnt/SN850/STANDALONES/Pictures/wallpapers/wallhaven-83k25y_2560x1440.png",
+    "alpha": "100",
+    "special": {
+        "background": "#8d4e17",
+        "foreground": "#e2d2c5",
+        "cursor": "#e2d2c5"
+    },
+    "colors": {
+        "color0": "#8d4e17",
+        "color1": "#3CA3CA",
+        "color2": "#58AEC7",
+        "color3": "#6FB9CD",
+        "color4": "#7AC4D8",
+        "color5": "#7CC9E2",
+        "color6": "#A8BAAE",
+        "color7": "#e2d2c5",
+        "color8": "#998d82",
+        "color9": "#3CA3CA",
+        "color10": "#58AEC7",
+        "color11": "#6FB9CD",
+        "color12": "#7AC4D8",
+        "color13": "#7CC9E2",
+        "color14": "#A8BAAE",
+        "color15": "#e2d2c5"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "wallpaper": "/home/bhava/.config/wpg/wallpapers/wallhaven-lygg6r_2560x1440.png",
+    "alpha": "100",
+
+    "special": {
+        "background": "#0A0909",
+        "foreground": "#d9d3d0",
+        "cursor": "#d9d3d0"
+    },
+    "colors": {
+        "color0": "#0A0909",
+        "color1": "#6A758B",
+        "color2": "#78869C",
+        "color3": "#8E8B97",
+        "color4": "#9196A8",
+        "color5": "#A59CA4",
+        "color6": "#AEA8AF",
+        "color7": "#d9d3d0",
+        "color8": "#979391",
+        "color9": "#6A758B",
+        "color10": "#78869C",
+        "color11": "#8E8B97",
+        "color12": "#9196A8",
+        "color13": "#A59CA4",
+        "color14": "#AEA8AF",
+        "color15": "#d9d3d0"
+    }
+}

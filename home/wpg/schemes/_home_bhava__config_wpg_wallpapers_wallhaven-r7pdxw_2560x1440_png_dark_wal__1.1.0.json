@@ -1,0 +1,28 @@
+{
+    "wallpaper": "/home/bhava/.config/wpg/wallpapers/wallhaven-r7pdxw_2560x1440.png",
+    "alpha": "100",
+
+    "special": {
+        "background": "#1b1115",
+        "foreground": "#f5cbb2",
+        "cursor": "#f5cbb2"
+    },
+    "colors": {
+        "color0": "#1b1115",
+        "color1": "#95654B",
+        "color2": "#AF6D4B",
+        "color3": "#C77B53",
+        "color4": "#AE923B",
+        "color5": "#AD8B6F",
+        "color6": "#DB8E61",
+        "color7": "#f5cbb2",
+        "color8": "#ab8e7c",
+        "color9": "#95654B",
+        "color10": "#AF6D4B",
+        "color11": "#C77B53",
+        "color12": "#AE923B",
+        "color13": "#AD8B6F",
+        "color14": "#DB8E61",
+        "color15": "#f5cbb2"
+    }
+}

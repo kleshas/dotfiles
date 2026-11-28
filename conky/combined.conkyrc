@@ -17,8 +17,8 @@ conky.config = make_config({
     own_window_title = 'conky_combined',
 
     -- Palette
-    own_window_colour      = '#112029',
-    default_color          = '#c3c7c9',
+    own_window_colour      = '#23211f',
+    default_color          = '#c8c7c7',
 
     -- Unified Lua wrapper
     lua_load               = '/home/bhava/.dotfiles/conky/combined.lua',

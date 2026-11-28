@@ -1,0 +1,97 @@
+@import url("/home/bhava/.cache/wal/colors-waybar.css");
+
+/* -----------------------------------------------------------------
+ * MATERIAL DESIGN TRANSLATION LAYER
+ * Maps unpredictable pywal tags to stable semantic roles
+ * ----------------------------------------------------------------- */
+@define-color md-background       @color0;  /* Pure dark base */
+@define-color md-surface          @color8;  /* Slightly lighter surface container */
+@define-color md-text-primary     @color6;
+@define-color md-text-muted       @color7;  /* Secondary/subtle text */
+
+@define-color md-primary-accent   @color14; /* Always vivid primary highlight */
+@define-color md-secondary-accent @color15; /* Complementary accent (perfect for borders) */
+@define-color md-hover            @color2;  /* Smooth interactive state color */
+@define-color md-error            @color1;  /* Urgent warnings */
+
+/* -----------------------------------------------------------------
+ * MAIN WAYBAR STYLING
+ * ----------------------------------------------------------------- */
+
+* {
+    font-family: "NotoSansM Nerd Font Mono Regular";
+    font-size: 16px;
+}
+
+window#waybar {
+    font-weight: bold;
+    background-color: @md-background;
+}
+
+/* Base style for the window title */
+#window {
+    padding: 2px 12px;
+    margin: 4px 5px;
+    border-radius: 8px;
+    color: @md-primary-accent;
+    border: 1px solid @md-secondary-accent;
+    background-color: @md-background;
+}
+
+/* Style when no windows are open */
+#window.empty {
+	color: @md-text-muted;
+}
+
+#workspaces button {
+	padding: 0 6px;
+	color: @md-text-primary;
+	margin: 0 6px;
+	background-color: @md-background;
+}
+
+#workspaces button:hover {
+    color: @md-hover;
+}
+
+#workspaces button.focused,
+#workspaces button.empty.active,
+#workspaces button.active {
+    border-bottom: 2px solid @md-primary-accent;
+}
+
+#workspaces button.empty {
+	color: @md-surface;
+	background-color: @md-background;
+}
+
+#workspaces button.urgent {
+    background-color: @md-error;
+}
+
+#mode {
+    color: @md-primary-accent;
+    font-weight: bold;
+    padding: 2px 10px;
+}
+
+/* Synced Capsule Modules */
+#clock,
+#pulseaudio,
+#tray,
+#custom-weather,
+#custom-vpn {
+    color: @md-primary-accent;
+    background-color: @md-background;
+    padding: 2px 12px;
+    margin: 4px 5px;
+    border-radius: 8px;
+    border: 1px solid @md-secondary-accent;
+    font-weight: normal;
+}
+
+/* Style for when the VPN is disconnected (Bright Red background) */
+#custom-vpn.vpn-off {
+    color: #000000;
+    background-color: #ff0000;
+}

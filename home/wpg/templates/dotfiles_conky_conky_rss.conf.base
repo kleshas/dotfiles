@@ -1,0 +1,32 @@
+local make_config = dofile(os.getenv("HOME") .. "/.dotfiles/conky/base.lua")
+
+conky.config = make_config({{
+    font                = 'Liberation Mono:size=11',
+    update_interval     = 30,
+    text_buffer_size    = 8192,
+    alignment           = 'top_left',
+    gap_x               = 0,
+    gap_y               = 0,
+    minimum_width       = 877,
+    maximum_width       = 877,
+    minimum_height      = 1400,
+    border_outer_margin = 0,
+    default_bar_width   = 200,
+    default_graph_width = 140,
+    own_window_title = 'conky_rss',
+
+    -- Material Design Translation Palette
+    color0              = '{color0}',
+    color1              = '{color14}',
+    color2              = '{color15}',
+    color3              = '{color15}',
+    color7              = '{color7}',
+    color5              = '{color1}',
+    own_window_colour   = '{color0}',
+    default_color       = '{color7}',
+}});
+
+conky.text = [=[
+${{execpi 900 /home/bhava/.dotfiles/.scripts/rss_feeds.py}}
+
+]=]
