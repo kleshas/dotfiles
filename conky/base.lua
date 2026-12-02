@@ -1,6 +1,30 @@
 local is_sway = os.getenv("SWAYSOCK") ~= nil
 
+-- Load colors from ~/.cache/wal/colors.sh
+local wal = {}
+local f = io.open(os.getenv("HOME") .. "/.cache/wal/colors.sh", "r")
+if f then
+    for line in f:lines() do
+        local key, val = line:match("^([%w_]+)='(#[%x]+)'")
+        if key and val then
+            wal[key] = val
+        end
+    end
+    f:close()
+end
+
 local base_config = {
+    -- Dynamic wpgtk / pywal Palette (shared across all Conky instances)
+    color0            = wal.color0     or '#23211f', -- Background
+    color1            = wal.color1     or '#ce7a35', -- Section headers
+    color2            = wal.color2     or '#fffefe', -- Bars & graphs
+    color3            = wal.color3 	   or '#fffefe',
+    color4            = wal.color4     or '#c8c7c7', -- Labels
+    color5            = wal.color5     or '#CF7A2E',
+    color7            = wal.color7     or '#c8c7c7', -- values
+    own_window_colour = wal.background or '#23211f',
+    default_color     = wal.foreground or '#c8c7c7',
+
     -- Core behavior & sampling
     background = false,
     cpu_avg_samples = 2,
@@ -27,8 +51,6 @@ local base_config = {
     use_spacer = 'none',
 
     -- Borders, bars, gauges & graphs
-    border_outer_margin = 1,
-    border_width = 2,
     default_bar_width = 250,
     default_bar_height = 10,
     default_gauge_height = 25,

@@ -1,5 +1,5 @@
 -- orrery3d.conkyrc — live 3D solar-system orrery
--- run with:  conky -c ~/.config/conky/orrery/orrery3d.conkyrc
+-- run with:  conky -c ~/.dotfiles/conky/orrery/orrery3d.conkyrc
 
 conky.config = {
     -- window
@@ -30,9 +30,10 @@ conky.config = {
                               -- smoother: update_interval 0.1 with ROTATE_DEG 0.05
 
     -- lua
-    lua_load            = '/home/bhava/Downloads/orrery-galaxy/orrery3d.lua',
+    lua_load            = '/home/bhava/.dotfiles/conky/orrery-galaxy/orrery3d.lua',
     lua_draw_hook_pre   = 'orrery3d_main',
 }
 
 conky.text = [[
+
 ]]

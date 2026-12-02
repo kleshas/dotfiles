@@ -211,5 +211,5 @@ def get_weekly_history(tickers, period="5d"):
 
 
 if __name__ == "__main__":
-    symbols = sys.argv[1:] if len(sys.argv) > 1 else ["SPCX", "MSFT", "ANT", "NVDA"]
+    symbols = sys.argv[1:] if len(sys.argv) > 1 else ["SPCX", "MSFT", "ANT", "NVDA", "^DJI", "^IXIC"]
     get_weekly_history(symbols)

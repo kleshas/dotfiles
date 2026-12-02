@@ -4,15 +4,17 @@
  * MATERIAL DESIGN TRANSLATION LAYER
  * Maps unpredictable pywal tags to stable semantic roles
  * ----------------------------------------------------------------- */
-@define-color md-background       @color0;  /* Pure dark base */
-@define-color md-surface          @color8;  /* Slightly lighter surface container */
-@define-color md-text-primary     @color6;
-@define-color md-text-muted       @color7;  /* Secondary/subtle text */
+/* @color0 Pure dark base (used by Conky) */
+/* @color8 Slightly lighter surface container */
+/* @color6 */
+/* @color7 Secondary/subtle text */
+/* @color14 Always vivid primary highlight */
+/* @color15 Complementary accent (perfect for borders) */
+/* @color2 Smooth interactive state color */
+/* @color1 Urgent warnings */
 
-@define-color md-primary-accent   @color14; /* Always vivid primary highlight */
-@define-color md-secondary-accent @color15; /* Complementary accent (perfect for borders) */
-@define-color md-hover            @color2;  /* Smooth interactive state color */
-@define-color md-error            @color1;  /* Urgent warnings */
+@define-color bar_bg shade(@color0, 0.72);
+@define-color module_bg shade(@color0, 1.25);
 
 /* -----------------------------------------------------------------
  * MAIN WAYBAR STYLING
@@ -25,7 +27,7 @@
 
 window#waybar {
     font-weight: bold;
-    background-color: @md-background;
+    background-color: @bar_bg;
 }
 
 /* Base style for the window title */
@@ -33,44 +35,44 @@ window#waybar {
     padding: 2px 12px;
     margin: 4px 5px;
     border-radius: 8px;
-    color: @md-primary-accent;
-    border: 1px solid @md-secondary-accent;
-    background-color: @md-background;
+    color: @color14;
+    border: 1px solid @color15;
+    background-color: @module_bg;
 }
 
 /* Style when no windows are open */
 #window.empty {
-	color: @md-text-muted;
+    color: @color7;
 }
 
 #workspaces button {
-	padding: 0 6px;
-	color: @md-text-primary;
-	margin: 0 6px;
-	background-color: @md-background;
+    padding: 0 6px;
+    color: @color6;
+    margin: 0 6px;
+    background-color: transparent;
 }
 
 #workspaces button:hover {
-    color: @md-hover;
+    color: @color2;
 }
 
 #workspaces button.focused,
 #workspaces button.empty.active,
 #workspaces button.active {
-    border-bottom: 2px solid @md-primary-accent;
+    border-bottom: 2px solid @color14;
 }
 
 #workspaces button.empty {
-	color: @md-surface;
-	background-color: @md-background;
+    color: @color8;
+    background-color: transparent;
 }
 
 #workspaces button.urgent {
-    background-color: @md-error;
+    background-color: @color1;
 }
 
 #mode {
-    color: @md-primary-accent;
+    color: @color14;
     font-weight: bold;
     padding: 2px 10px;
 }
@@ -81,12 +83,12 @@ window#waybar {
 #tray,
 #custom-weather,
 #custom-vpn {
-    color: @md-primary-accent;
-    background-color: @md-background;
+    color: @color14;
+    background-color: @module_bg;
     padding: 2px 12px;
     margin: 4px 5px;
     border-radius: 8px;
-    border: 1px solid @md-secondary-accent;
+    border: 1px solid @color15;
     font-weight: normal;
 }
 

@@ -7,90 +7,83 @@ conky.config = make_config({
     minimum_width     = 411,
     maximum_width     = 411,
     minimum_height    = 1400,
-    border_outer_margin = 0,
+    own_window_title  = 'conky_main',
+    lua_load          = os.getenv("HOME") .. "/.dotfiles/conky/mem_fmt.lua",
+})
 
-    -- Material Design Translation Palette
-    color0            = '#23211f',
-    color1            = '#ce7a35',
-    color2            = '#fffefe',
-    color3            = '#fffefe',
-    color7            = '#c8c7c7',
-    color5            = '#CF7A2E',
-    own_window_colour = '#23211f',
-    default_color     = '#c8c7c7',
-    own_window_title = 'conky_main',
-});
+local c0 = conky.config.color0:gsub("#", "")
+local c1 = conky.config.color1:gsub("#", "")
 
 conky.text = [[
+${execi 5 $HOME/.dotfiles/.scripts/conky_cache.sh}
 ${goto 5}${color1}${font :size=12}SYSTEM${hr 3}${font Liberation Mono:regular:size=10}
-${alignr}${color3}${time}
-${goto 10}${color4}Theme:${alignr}${color3}wpgtk
-${goto 10}${color4}Hostname: ${alignr}${color3}$nodename
-${goto 10}${color4}Kernel: ${alignr}${color3}$kernel
-${goto 10}${color4}Uptime: ${alignr}${color3}$uptime
-${goto 10}${color4}Failed unit/services:${alignr 10}${color3}${execi 60 systemctl --failed | tail -1 | awk '{print $1}'}
+${alignr}${color7}${time}
+${goto 10}${color4}Theme:${alignr}${color7}wpgtk
+${goto 10}${color4}Hostname: ${alignr}${color7}$nodename
+${goto 10}${color4}Kernel: ${alignr}${color7}$kernel
+${goto 10}${color4}Uptime: ${alignr}${color7}$uptime
+${goto 10}${color4}Failed unit/services:${alignr 10}${color7}${execi 60 systemctl --failed | tail -1 | awk '{print $1}'}
 
 ${goto 5}${color1}${font :size=12}CPU${hr 3}${font Liberation Mono:regular:size=10}
-${goto 10}${color4}Freq.:${color3} ${freq_g 1}${color4} GHz${alignr}${color4}Usage:${color3} ${cpu cpu0}%
-${goto 10}${color4}Package ID0: ${color3}${hwmon coretemp temp 1}°C${goto 228}${color4}CPU fan: ${alignr}${color3}${hwmon nct6687 fan 1}rpm
-${goto 10}${alignr}${color2}${cpugraph 30,320 #23211f #CF7A2E -l}
-${goto 10}${color4}Top Processes${goto 252}PID${alignr}CPU%
-${goto 10}${color3}${top name 1}${goto 220}${top pid 1}${alignr}${top cpu 1}
-${goto 10}${color3}${top name 2}${goto 220}${top pid 2}${alignr}${top cpu 2}
-${goto 10}${color3}${top name 3}${goto 220}${top pid 3}${alignr}${top cpu 3}
+${goto 10}${color4}Freq.:${color7} ${freq_g 1}${color4} GHz${alignr}${color4}Usage:${color7} ${cpu cpu0}%
+${goto 10}${color4}Package ID0: ${color7}${hwmon coretemp temp 1}°C${goto 280}${color4}CPU fan: ${alignr}${color7}${hwmon nct6687 fan 1}rpm
+${goto 10}${color2}${cpugraph 30,403 ]] .. c0 .. [[ ]] .. c1 .. [[ -l}
+${goto 10}${color4}Top Processes${goto 310}PID${alignr}CPU%
+${goto 10}${color7}${top name 1}${goto 280}${top pid 1}${alignr}${top cpu 1}
+${goto 10}${color7}${top name 2}${goto 280}${top pid 2}${alignr}${top cpu 2}
+${goto 10}${color7}${top name 3}${goto 280}${top pid 3}${alignr}${top cpu 3}
 
 ${goto 5}${color1}${font :size=12}MEMORY${hr 3}${font Liberation Mono:regular:size=10}
-${goto 10}${color4}RAM:${goto 60}${color3}${mem}${alignr}${color2}${membar 10}
-${goto 10}${color4}Swap:${goto 60}${color3}${swap}${alignr}${color2}${swapbar 10}
+${goto 10}${color4}RAM:${goto 60}${color7}${mem}${alignr}${color2}${membar 10}
+${goto 10}${color4}Swap:${goto 60}${color7}${swap}${alignr}${color2}${swapbar 10}
 
-${goto 10}${color4}Top Processes${goto 192}PID${goto 250}CPU%${alignr}MEM
-${goto 10}${color3}${top_mem name 1}${goto 160}${top_mem pid 1}${goto 234}${top_mem cpu 1}${alignr}${top_mem mem_res 1}
-${goto 10}${color3}${top_mem name 2}${goto 160}${top_mem pid 2}${goto 234}${top_mem cpu 2}${alignr}${top_mem mem_res 2}
-${goto 10}${color3}${top_mem name 3}${goto 160}${top_mem pid 3}${goto 234}${top_mem cpu 3}${alignr}${top_mem mem_res 3}
+${goto 10}${color4}Top Processes${goto 200}Mem.${goto 310}PID${alignr}CPU%
+${goto 10}${color7}${top_mem name 1}${goto 200}${color7}${lua top_mem 1}${goto 280}${top_mem pid 1}${alignr}${top_mem cpu 1}%
+${goto 10}${color7}${top_mem name 2}${goto 200}${color7}${lua top_mem 2}${goto 280}${top_mem pid 2}${alignr}${top_mem cpu 2}%
+${goto 10}${color7}${top_mem name 3}${goto 200}${color7}${lua top_mem 3}${goto 280}${top_mem pid 3}${alignr}${top_mem cpu 3}%
 
 ${goto 5}${color1}${font :size=12}GPU${hr 3}${font Liberation Mono:regular:size=10}
-${goto 10}${color4}fan speed: ${alignr}${color3}${execi 5 amdgpu_top -d | grep 'Fan RPM (Current)' | awk '{print $5}'}rpm
-${goto 10}${color4}hotspot temperature: ${alignr}${color3}${execi 5 amdgpu_top -gm | grep temperature_hotspot | awk '{print $2}' | sed 's/,//'}°C
-${goto 10}${color4}memory clock speed: ${alignr}${color3}${execi 30 amdgpu_top -gm | awk 'FNR==28 {print $2}' | sed 's/,//'}MHz
-${goto 10}${color4}memory usage: ${alignr}${color3}${execi 5 amdgpu_top -d | grep VRAM | awk 'FNR==4 {print $4}'}MiB
-${goto 10}${color4}power: ${alignr}${color3}${execi 5 amdgpu_top -d | grep 'Power (Average)' | awk '{print $4}'}W
-${goto 10}${color4}average GFX activity: ${alignr}${color3}${execi 5 amdgpu_top -gm | grep 'average_gfx_activity' | awk '{print $2}' | sed 's/,//'}%
+${goto 10}${color4}fan speed: ${alignr}${color7}${execi 5 awk -F= '/^gpu_fan=/{print $2}' /tmp/conky_stats.cache} rpm
+${goto 10}${color4}hotspot temperature: ${alignr}${color7}${execi 5 awk -F= '/^gpu_hotspot=/{print $2}' /tmp/conky_stats.cache}°C
+${goto 10}${color4}memory clock speed: ${alignr}${color7}${execi 5 awk -F= '/^gpu_mclk=/{print $2}' /tmp/conky_stats.cache} MHz
+${goto 10}${color4}memory usage: ${alignr}${color7}${execi 5 awk -F= '/^gpu_vram=/{print $2}' /tmp/conky_stats.cache} MiB
+${goto 10}${color4}power: ${alignr}${color7}${execi 5 awk -F= '/^gpu_power=/{print $2}' /tmp/conky_stats.cache}W
+${goto 10}${color4}average GFX activity: ${alignr}${color7}${execi 5 awk -F= '/^gpu_gfx=/{print $2}' /tmp/conky_stats.cache}%
 
 ${goto 5}${color1}${font :size=12}FILE SYSTEM${hr 3}${font Liberation Mono:regular:size=10}
-${goto 10}${color4}Total I/O:${goto 100}${color3}${diskio}B/s
-${goto 10}${color4}I/O read:${goto 100}${color3}${diskio_read}B/s${alignr}${color4}I/O write: ${color3}${diskio_write}B/s
+${goto 10}${color4}Total I/O:${goto 100}${color7}${diskio}B/s
+${goto 10}${color4}I/O read:${goto 100}${color7}${diskio_read}B/s${alignr}${color4}I/O write: ${color7}${diskio_write}B/s
 ${goto 10}${color2}${diskiograph_read 30,155} ${alignr}${color2}${diskiograph_write 30,155}
-${goto 202}${color4}I/O read${alignr}I/O write
-#${goto 10}${color4}root${goto 202}${color3}${diskio_read /dev/disk/by-id/nvme-WDS100T1X0E-00AFY0_21455A800092}/s${alignr}${color3}${diskio_write /dev/disk/by-id/nvme-WDS100T1X0E-00AFY0_21455A800092}/s
-${goto 10}${color4}SN850${goto 202}${color3}${diskio_read /dev/disk/by-id/nvme-WDS100T1X0E-00AFY0_21455A800092}/s${alignr}${color3}${diskio_write /dev/disk/by-id/nvme-WDS100T1X0E-00AFY0_21455A800092}/s
-${goto 10}${color4}SN570${goto 202}${color3}${diskio_read /dev/disk/by-id/nvme-WD_Blue_SN570_1TB_22422C802294}/s${alignr}${color3}${diskio_write /dev/disk/by-id/nvme-WD_Blue_SN570_1TB_22422C802294}/s
-${goto 10}${color4}670p${goto 202}${color3}${diskio_read /dev/disk/by-id/nvme-INTEL_SSDPEKNU020TZ_BTKA310300RJ2P0C}/s${alignr}${color3}${diskio_write /dev/disk/by-id/nvme-INTEL_SSDPEKNU020TZ_BTKA310300RJ2P0C}/s
-${goto 10}${color4}12TB${goto 202}${color3}${diskio_read /dev/disk/by-id/ata-HUH721212ALE601_8DKJ8X1H}/s${alignr}${color3}${diskio_write /dev/disk/by-id/ata-HUH721212ALE601_8DKJ8X1H}/s
-${goto 10}${color4}10TB${goto 202}${color3}${diskio_read /dev/disk/by-id/ata-HUH721010ALE601_7PKRYX6G}/s${alignr}${color3}${diskio_write /dev/disk/by-id/ata-HUH721010ALE601_7PKRYX6G}/s
-${goto 10}${color4}8TB${goto 202}${color3}${diskio_read /dev/disk/by-id/ata-WDC_WD80EAZZ-00BKLB0_WD-CA2AZRXK}/s${alignr}${color3}${diskio_write /dev/disk/by-id/ata-WDC_WD80EAZZ-00BKLB0_WD-CA2AZRXK}/s
-${goto 10}${color4}4TB${goto 202}${color3}${diskio_read /dev/disk/by-id/ata-WDC_WD40EZRZ-22GXCB0_WD-WCC7K2NJ459R}/s${alignr}${color3}${diskio_write /dev/disk/by-id/ata-WDC_WD40EZRZ-22GXCB0_WD-WCC7K2NJ459R}/s
+${color4}${goto 225}I/O read${alignr}I/O write
+${goto 10}${color4}SN850${goto 225}${color7}${diskio_read /dev/disk/by-id/nvme-WDS100T1X0E-00AFY0_21455A800092}/s${alignr}${color7}${diskio_write /dev/disk/by-id/nvme-WDS100T1X0E-00AFY0_21455A800092}/s
+${goto 10}${color4}SN570${goto 225}${color7}${diskio_read /dev/disk/by-id/nvme-WD_Blue_SN570_1TB_22422C802294}/s${alignr}${color7}${diskio_write /dev/disk/by-id/nvme-WD_Blue_SN570_1TB_22422C802294}/s
+${goto 10}${color4}670p${goto 225}${color7}${diskio_read /dev/disk/by-id/nvme-INTEL_SSDPEKNU020TZ_BTKA310300RJ2P0C}/s${alignr}${color7}${diskio_write /dev/disk/by-id/nvme-INTEL_SSDPEKNU020TZ_BTKA310300RJ2P0C}/s
+${goto 10}${color4}12TB${goto 225}${color7}${diskio_read /dev/disk/by-id/ata-HUH721212ALE601_8DKJ8X1H}/s${alignr}${color7}${diskio_write /dev/disk/by-id/ata-HUH721212ALE601_8DKJ8X1H}/s
+${goto 10}${color4}10TB${goto 225}${color7}${diskio_read /dev/disk/by-id/ata-HUH721010ALE601_7PKRYX6G}/s${alignr}${color7}${diskio_write /dev/disk/by-id/ata-HUH721010ALE601_7PKRYX6G}/s
+${goto 10}${color4}8TB${goto 225}${color7}${diskio_read /dev/disk/by-id/ata-WDC_WD80EAZZ-00BKLB0_WD-CA2AZRXK}/s${alignr}${color7}${diskio_write /dev/disk/by-id/ata-WDC_WD80EAZZ-00BKLB0_WD-CA2AZRXK}/s
+${goto 10}${color4}4TB${goto 225}${color7}${diskio_read /dev/disk/by-id/ata-WDC_WD40EZRZ-22GXCB0_WD-WCC7K2NJ459R}/s${alignr}${color7}${diskio_write /dev/disk/by-id/ata-WDC_WD40EZRZ-22GXCB0_WD-WCC7K2NJ459R}/s
 
-${color4}${goto 210}used${goto 265}total
-${goto 10}${color4}/ ${goto 95}${color3}${fs_type /} ${goto 202}${color3}${fs_used /}${alignr}${fs_size /} ${color2}${fs_bar 10,40 /}
-${goto 10}${color4}SN850 ${goto 95}${color3}${fs_type /mnt/SN850}${goto 155}${color3}${hwmon 1 temp 1}°C${goto 202}${color3} ${fs_used /mnt/SN850}${alignr}${fs_size /mnt/SN850} ${color2}${fs_bar 10,40 /mnt/SN850}
-${goto 10}${color4}SN570 ${goto 95}${color3}${fs_type /mnt/SN570}${goto 155}${color3}${hwmon 2 temp 1}°C${goto 202}${color3} ${fs_used /mnt/SN570}${alignr}${fs_size /mnt/SN570} ${color2}${fs_bar 10,40 /mnt/SN570}
-${goto 10}${color4}670p  ${goto 95}${color3}${fs_type /mnt/670p}${goto 155}${color3}${hwmon 3 temp 1}°C${goto 202}${color3}${fs_used /mnt/670p}${alignr}${fs_size /mnt/670p} ${color2}${fs_bar 10,40 /mnt/670p}
-${goto 10}${color4}12TB  ${goto 95}${color3}${fs_type /mnt/12TB}${goto 155}${color3}${execi 60 sudo smartctl -A /dev/disk/by-id/ata-HUH721212ALE601_8DKJ8X1H | awk '/Temperature_Celsius/{print $10; exit}'}°C${goto 202}${color3}${fs_used /mnt/12TB}${alignr}${fs_size /mnt/12TB} ${color2}${fs_bar 10,40 /mnt/12TB}
-${goto 10}${color4}10TB  ${goto 95}${color3}${fs_type /mnt/10TB}${goto 155}${color3}${execi 60 sudo smartctl -A /dev/disk/by-id/ata-HUH721010ALE601_7PKRYX6G | awk '/Temperature_Celsius/{print $10; exit}'}°C${goto 202}${color3}${fs_used /mnt/10TB}${alignr}${fs_size /mnt/10TB} ${color2}${fs_bar 10,40 /mnt/10TB}
-${goto 10}${color4}8TB   ${goto 95}${color3}${fs_type /mnt/8TB}${goto 155}${color3}${execi 60 sudo smartctl -A /dev/disk/by-id/ata-WDC_WD80EAZZ-00BKLB0_WD-CA2AZRXK | awk '/Temperature_Celsius/{print $10; exit}'}°C${goto 202}${color3}${fs_used /mnt/8TB}${alignr}${fs_size /mnt/8TB} ${color2}${fs_bar 10,40 /mnt/8TB}
-${goto 10}${color4}4TB   ${goto 95}${color3}${fs_type /mnt/4TB}${goto 155}${color3}${execi 60 sudo smartctl -A /dev/disk/by-id/ata-WDC_WD40EZRZ-22GXCB0_WD-WCC7K2NJ459R | awk '/Temperature_Celsius/{print $10; exit}'}°C${goto 202}${color3}${fs_used /mnt/4TB}${alignr}${fs_size /mnt/4TB} ${color2}${fs_bar 10,40 /mnt/4TB}
+${color4}${goto 205}used${goto 275}total
+${goto 10}${color4}/ ${goto 95}${color7}${fs_type /}${goto 205}${color7}${fs_used /}${goto 275}${fs_size /}${goto 345}${color2}${fs_bar 10,55 /}
+${goto 10}${color4}SN850 ${goto 95}${color7}${fs_type /mnt/SN850}${goto 150}${color7}${hwmon 1 temp 1}°C${goto 205}${color7}${fs_used /mnt/SN850}${goto 275}${fs_size /mnt/SN850}${goto 345}${color2}${fs_bar 10,55 /mnt/SN850}
+${goto 10}${color4}SN570 ${goto 95}${color7}${fs_type /mnt/SN570}${goto 150}${color7}${hwmon 2 temp 1}°C${goto 205}${color7}${fs_used /mnt/SN570}${goto 275}${fs_size /mnt/SN570}${goto 345}${color2}${fs_bar 10,55 /mnt/SN570}
+${goto 10}${color4}670p  ${goto 95}${color7}${fs_type /mnt/670p}${goto 150}${color7}${hwmon 3 temp 1}°C${goto 205}${color7}${fs_used /mnt/670p}${goto 275}${fs_size /mnt/670p}${goto 345}${color2}${fs_bar 10,55 /mnt/670p}
+${goto 10}${color4}12TB  ${goto 95}${color7}${fs_type /mnt/12TB}${goto 150}${color7}${execi 5 awk -F= '/^temp_12tb=/{print $2}' /tmp/conky_stats.cache}°C${goto 205}${color7}${fs_used /mnt/12TB}${goto 275}${fs_size /mnt/12TB}${goto 345}${color2}${fs_bar 10,55 /mnt/12TB}
+${goto 10}${color4}10TB  ${goto 95}${color7}${fs_type /mnt/10TB}${goto 150}${color7}${execi 5 awk -F= '/^temp_10tb=/{print $2}' /tmp/conky_stats.cache}°C${goto 205}${color7}${fs_used /mnt/10TB}${goto 275}${fs_size /mnt/10TB}${goto 345}${color2}${fs_bar 10,55 /mnt/10TB}
+${goto 10}${color4}8TB   ${goto 95}${color7}${fs_type /mnt/8TB}${goto 150}${color7}${execi 5 awk -F= '/^temp_8tb=/{print $2}' /tmp/conky_stats.cache}°C${goto 205}${color7}${fs_used /mnt/8TB}${goto 275}${fs_size /mnt/8TB}${goto 345}${color2}${fs_bar 10,55 /mnt/8TB}
+${goto 10}${color4}4TB   ${goto 95}${color7}${fs_type /mnt/4TB}${goto 150}${color7}${execi 5 awk -F= '/^temp_4tb=/{print $2}' /tmp/conky_stats.cache}°C${goto 205}${color7}${fs_used /mnt/4TB}${goto 275}${fs_size /mnt/4TB}${goto 345}${color2}${fs_bar 10,55 /mnt/4TB}
 
 ${goto 5}${color1}${font :size=12}NETWORK${hr 3}${font Liberation Mono:regular:size=10}
-${goto 10}${color4}External IP: ${color3}${execi 60 wget http://ipinfo.io/ip -qO -}${alignr}${color4}VPN: ${if_up wg0-mullvad}${color #00ff00}ON${else}${color #ff0000}OFF${endif}
-${goto 10}${color4}down: ${color3}${downspeedf enp8s0}KiB/s ${alignr}${color4}up: ${color3}${upspeedf enp8s0}KiB/s
+${goto 10}${color4}External IP: ${color7}${execi 60 wget http://ipinfo.io/ip -qO -}${alignr}${color4}VPN: ${if_up wg0-mullvad}${color #00ff00}ON${else}${color #ff0000}OFF${endif}
+${goto 10}${color4}down: ${color7}${downspeedf enp8s0}KiB/s ${alignr}${color4}up: ${color7}${upspeedf enp8s0}KiB/s
 ${goto 10}${color2}${downspeedgraph enp8s0 30,155}${alignr}${color2}${upspeedgraph enp8s0 30,155}
-${goto 10}${color4}Total down: ${color3}${totaldown enp8s0} ${alignr}${color4}Total Up: ${color3}${totalup enp8s0}
+${goto 10}${color4}Total down: ${color7}${totaldown enp8s0} ${alignr}${color4}Total Up: ${color7}${totalup enp8s0}
 
-${color4}${goto 10}Total Outgoing: ${color}${execi 5 ss -nt state established | grep -v -E '127.0.0.1|::1' | wc -l}
-${color}${goto 10}${execi 10 sudo ss -ntp state established | grep -v -E '127.0.0.1|::1' | awk -F'"' '{print $2}' | sort | uniq -c | sort -nr | head -n 3 | sed 's/^[ \t]*//' | paste -sd, -}
+${color4}${goto 10}Total Outgoing: ${color7}${execi 5 ss -nt state established | grep -v -E '127.0.0.1|::1' | wc -l}
+${color7}${goto 10}${execi 10 sudo ss -ntp state established | grep -v -E '127.0.0.1|::1' | awk -F'"' '{print $2}' | sort | uniq -c | sort -nr | head -n 3 | sed 's/^[ \t]*//' | paste -sd, -}
 
 ${goto 5}${color1}${font :size=12}OTHER${hr 3}${font Liberation Mono:regular:size=10}
-${goto 15}${color3}${execi 1800 curl "wttr.in/Victoria+BC?format=%C+%t"}
+${goto 15}${color7}${execi 1800 curl "wttr.in/Victoria+BC?format=%C+%t"}
 
 ${color4}${execi 600 shuf -n 1 ~/.dotfiles/quotes.txt | fmt -s -w 43 | awk '{print " " $0}'}
 

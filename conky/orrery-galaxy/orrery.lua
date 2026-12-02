@@ -273,12 +273,18 @@ end
 ---------------------------------------------------------------- conky hook
 function conky_orrery_main()
   if conky_window == nil then return end
+  local updates = tonumber(conky_parse('${updates}')) or 0
+  if updates < 1 then return end
+
   local cs = cairo_xlib_surface_create(conky_window.display, conky_window.drawable,
                                        conky_window.visual,
                                        conky_window.width, conky_window.height)
   local cr = cairo_create(cs)
-  if tonumber(conky_parse('${updates}')) > 1 then
-    draw(cr, conky_window.width)
+  cairo_save(cr)
+  local ok, err = pcall(draw, cr, conky_window.width)
+  cairo_restore(cr)
+  if not ok then
+    print("orrery draw error: " .. tostring(err))
   end
   cairo_destroy(cr)
   cairo_surface_destroy(cs)

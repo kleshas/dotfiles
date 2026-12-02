@@ -1,5 +1,5 @@
 -- orrery.conkyrc — live solar-system orrery
--- run with:  conky -c ~/.dotfiles/orrery/orrery.conkyrc
+-- run with:  conky -c ~/.dotfiles/conky/orrery/orrery.conkyrc
 
 conky.config = {
     -- window
@@ -28,7 +28,7 @@ conky.config = {
     update_interval = 60,     -- planets move slowly; use 0.1 with WARP_DAYS for animation
 
     -- lua
-    lua_load           = '~/.dotfiles/orrery-galaxy/orrery.lua',
+    lua_load           = '~/.dotfiles/conky/orrery-galaxy/orrery.lua',
     lua_draw_hook_post = 'orrery_main',
 }
 

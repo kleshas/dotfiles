@@ -1,5 +1,6 @@
-dofile('/home/bhava/.dotfiles/conky/orrery-galaxy/orrery.lua')
+
 dofile('/home/bhava/.dotfiles/conky/horizon-v2/horizon.lua')
+dofile('/home/bhava/.dotfiles/conky/orrery-galaxy/orrery.lua')
 
 function conky_combined_pre()
     if conky_window == nil then return end

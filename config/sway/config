@@ -21,16 +21,16 @@ bindsym $mod+Shift+r reload
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -b 'Yes' 'swaymsg exit'
 
 # 4. Custom Scripts & Shortcuts
-#bindsym $mod+Shift+a exec $term -e /home/bhava/.dotfiles/.scripts/theme-changer.sh
+bindsym $mod+Shift+a exec $term -e /home/bhava/.dotfiles/.scripts/theme-changer.sh
 bindsym $mod+Shift+w exec sh -c 'wpg -m && pkill -9 mako; cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg && magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg && /home/bhava/.dotfiles/.scripts/make_palette.sh && /home/bhava/.dotfiles/.scripts/launch_conky.sh'
 bindsym $mod+Shift+z exec sh -c 'wall-picker.sh && /home/bhava/.dotfiles/.scripts/make_palette.sh && /home/bhava/.dotfiles/.scripts/launch_conky.sh'
 bindsym $mod+Shift+s exec /home/bhava/.dotfiles/.scripts/launch_conky.sh
 bindsym $mod+Shift+x exec $term -e /home/bhava/.dotfiles/.scripts/kamvas.sh
 bindsym $mod+Shift+b exec $term -e /home/bhava/.dotfiles/.scripts/backup.sh
 bindsym Control+Mod1+L exec swaylock -f
-bindsym $mod+Print exec grim -g "$(slurp)" /mnt/SN850/STANDALONES/Pictures/screenshots/$(date +%Y-%m-%d_%H-%m-%s.png)
+bindsym $mod+Print exec grim -g "$(slurp)" /mnt/SN850/STANDALONES/Pictures/screenshots/$(date +%Y-%m-%d_%H-%M-%s.png)
 
-# 5. Window Navigation (Vim Keys & Arrows)
+# 5. Window Navigation
 bindsym $mod+$left focus left
 bindsym $mod+$down focus down
 bindsym $mod+$up focus up
@@ -111,6 +111,7 @@ bindsym $mod+Shift+minus move scratchpad
 bindsym $mod+minus scratchpad show
 
 # Resizing containers:
+bindsym $mod+r mode "resize"
 mode "resize" {
     # left will shrink the containers width
     # right will grow the containers width
@@ -125,7 +126,7 @@ mode "resize" {
     bindsym Left resize shrink width 10px
     bindsym Down resize grow height 10px
     bindsym Up resize shrink height 10px
-    bindsym Right resize grow widAth 10px
+    bindsym Right resize grow width 10px
 
     # return to default mode
     bindsym Return mode "default"
@@ -151,20 +152,16 @@ assign [app_id="org.keepassxc.KeePassXC"] $ws10
 assign [app_id="geany"] $ws3
 
 for_window [app_id="geany"] opacity 0.95
-for_window [app_id="thunar"] opacity 0.85
+for_window [app_id="thunar"] opacity 0.95
 for_window [app_id="mpv"] floating enable
 for_window [class="Steam"] floating enable
 for_window [title="^conky_(main|combined|stocks|rss)$"] border pixel 2
 workspace 6 gaps inner 0
 
 # 10. Monitors, Gaps, and Window Borders
-output DP-3 mode 2560x1440@75Hz position 0,-0
+output DP-3 mode 2560x1440@75Hz position 0,0
 output DP-2 mode 2560x1440@240Hz position 0,1440
 output HDMI-A-1 mode 2560x1440@144Hz position 2560,1440
-
-### Keybinding to toggle HDR on the fly
-# Press Mod + H to turn HDR on or off
-bindsym Control+Mod1+H swaymsg "output DP-4 hdr toggle"
 
 smart_gaps off
 gaps inner 5
@@ -175,27 +172,12 @@ input * {
     xkb_numlock enabled
 }
 
-# Base Surfaces (Always dark/consistent because color0/color8 are stable)
-set $md_background       $color0
-set $md_surface          $color8
-
-# Text & Content
-set $md_text_primary     $foreground
-set $md_text_muted       $color7
-
-# Material Tonal Accents (The trick to consistency)
-# Instead of using a random mid-tone ($color1), we use the high-visibility
-# "bright" slots ($color13, $color14, $color15) which pywal keeps vibrant.
-set $md_primary_accent   $color14
-set $md_secondary_accent $color15
-set $md_error            $color1
-
-# 3. Apply the Material Roles to your Window Borders
-# Layout: class | border | background | text | indicator | child_border
-client.focused          $md_primary_accent   $md_primary_accent   $md_background       $md_secondary_accent $md_primary_accent
-client.focused_inactive $md_surface          $md_surface          $md_text_primary     $md_surface          $md_surface
-client.unfocused        $md_background       $md_background       $md_text_muted       $md_background       $md_background
-client.urgent           $md_error            $md_error            $md_background       $md_error            $md_error
+# 12. Theme Colors & Status Bar
+# class                 border    backgr.   text      indicator child_border
+client.focused          $color14  $color8   $color15  $color2   $color14
+client.focused_inactive $color8   $color8   $color7   $color8   $color8
+client.unfocused        $color8   $color0   $color7   $color0   $color8
+client.urgent           $color1   $color1   $color15  $color1   $color1
 
 bar {
      swaybar_command waybar
@@ -206,13 +188,11 @@ exec_always swayidle -w \
     timeout 10 'pgrep -x swaylock && swaymsg "output * dpms off"' \
     resume 'swaymsg "output * dpms on"'
 
-
 # 14. Daemons & Background Initialization Services
-exec wpg -m
 exec gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Amber'
-exec_always cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg & magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg
+exec_always sh -c 'cp "$(cat ~/.cache/wal/wal)" ~/.cache/wal/wal1.jpg && magick ~/.cache/wal/wal1.jpg -strip -quality 80 ~/.cache/wal/wal.jpg'
 exec_always notify-send "Primary text colour:  $foreground"
-# exec bash ~/.dotfiles/.scripts/httpserver.sh
+exec bash ~/.dotfiles/.scripts/httpserver.sh
 exec mullvad-vpn
 exec gammastep-indicator -m wayland -l 48.42:-123.36
 exec ~/.dotfiles/.scripts/keepassxc.sh

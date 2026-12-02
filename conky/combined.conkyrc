@@ -1,7 +1,7 @@
 local make_config = dofile(os.getenv("HOME") .. "/.dotfiles/conky/base.lua")
 
 conky.config = make_config({
-    update_interval        = 1200,
+    update_interval        = 120,
     alignment              = 'top_left',
     gap_x                  = 0,
     gap_y                  = 0,
@@ -9,22 +9,18 @@ conky.config = make_config({
     maximum_width          = 680,
     minimum_height         = 1400,
     draw_graph_borders     = false,
-    double_buffer = true,
-    no_buffers = true,
+    double_buffer          = true,
+    no_buffers             = true,
 
     -- Keep transparent for Cairo horizon/orrery drawing (set false if you want an opaque box)
     own_window_transparent = true,
-    own_window_title = 'conky_combined',
+    own_window_title       = 'conky_combined',
 
-    -- Palette
-    own_window_colour      = '#23211f',
-    default_color          = '#c8c7c7',
-
-    -- Unified Lua wrapper
+    -- Unified Lua wrapper (inherits dynamic wpgtk palette from base.lua)
     lua_load               = '/home/bhava/.dotfiles/conky/combined.lua',
     lua_draw_hook_pre      = 'combined_pre',
     lua_draw_hook_post     = 'combined_post',
-});
+})
 
 conky.text = [[
 ]]

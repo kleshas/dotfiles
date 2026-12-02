@@ -8,11 +8,15 @@ COGNOMEN - A third personal name given to an ancient Roman citizen, typically fr
 COWRIES - A marine mollusc which has a glossy, brightly patterned domed shell with a long narrow opening
 DESCANT - (literary) a discourse on a theme; (music) an independent treble melody sung or played above a base melody
 EPITHET - 1. An adjective or phrase expressing a quality or attribute regarded as characteristic of the person mentioned: Catherine the Great.  2. A word used as a term of abuse
+GEAS - (in Irish folklore) and obligation or prohibition magically imposed on a person
 HALCYON - Calm, peaceful, prosperous, idyllic
 HARUSPEXY - (in Ancient Rome) interpreting the entrails of sacrificial animals
+INTERNECINE - destructive to both sides in a conflict; relating to conflict
 LEGERDEMAIN - Skilful use of one's hands when performing conjuring tricks; deception, trickery
 LEGERITY - Physical or mental quickness
+LUFFED - steered a yacht closer to the wind; obstructed an opponent in yachting by doing the same
 LUGUBRIOUS - Looking or sounding sad
+MILQUETOAST - a timid or feeble person; insipid
 PANOPTICON - A circular prison with cells arranged around a central well
 PERSIFLAGE - light and slightly contemptuous mockery or banter; an air of persiflage
 PERSPICACIOUS - Having a ready insight into and understanding of things
@@ -21,4 +25,5 @@ PROBITY - The quality of having strong moral principles; honesty and decency
 PUSILLANIMOUS - showing a lack of courage or determination; timid
 SARDONIC - grimly mocking or cynical
 SENTENTIOUS - Given to moralizing in a pompous or affected manner
+SEQUELA - a condition which is the consequence of a previous disease or injury
 STRIDULOUS - (of a sound) loud and harsh; grating

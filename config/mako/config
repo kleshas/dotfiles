@@ -16,26 +16,22 @@ border-radius=8
 padding=15
 
 # --- Typography & Theme Core Engine ---
-# Fixed: Added font size to comply with Pango formatting
 font=Liberation Mono 11
 
-# Fixed: Made sure wpgtk variables output clean hex strings
-background-color=#23211f
-text-color=#ce7a35
-border-color=#CA8735
-
-# Fixed: Removed the space between 'source' and the color hex
-progress-color=source #877B64
+background-color=#2b2815
+text-color=#eefbff
+border-color=#9EB9E1
+progress-color=source #B4C3D7
 
 # --- Functional Timeout Values ---
 default-timeout=6000
 ignore-timeout=0
 
 [urgency=low]
-border-color=#ce7a35
+border-color=#5d788c
 default-timeout=4000
 
 [urgency=high]
-border-color=#ff0000
-text-color=#fffefe
+border-color=#A6BDE1
+text-color=#eefbff
 default-timeout=0
